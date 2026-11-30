@@ -1,0 +1,40 @@
+# ====== Core Normalization ======
+# Auto-detect text files and normalize line endings to LF in the repository.
+# This is the safest default for cross-platform compatibility.
+* text=auto
+
+# ====== Explicitly Managed Text Files ======
+# Force LF line endings in the repository for these file types.
+# Your working directory can still use CRLF on Windows (Git handles the conversion).
+*.py   text eol=lf diff=python
+*.md   text eol=lf
+*.txt  text eol=lf
+*.json text eol=lf
+
+# ====== Jupyter Notebooks (Important) ======
+# Option A (Recommended): Treat notebooks as text and normalize to LF.
+# This works well with nbdime (if you choose to use it later) and avoids mixed line endings.
+*.ipynb text eol=lf
+
+# Optional: If you want GitHub/GitLab to ignore notebooks in language statistics
+# (so your repo shows as "Python" not "Jupyter Notebook"), uncomment the next line:
+# *.ipynb linguist-documentation
+
+# ====== Windows-Specific Scripts ======
+# Keep Windows-native line endings for scripts that must run on Windows.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# ====== Unix-Style Scripts (if you ever use Git Bash/WSL) ======
+*.sh text eol=lf
+
+# ====== Binary Files (Never Normalize) ======
+# Prevents Git from trying to diff or change line endings in binary assets.
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.ico  binary
+*.pdf  binary
+*.exe  binary
