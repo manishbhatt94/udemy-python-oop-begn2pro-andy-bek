@@ -73,3 +73,19 @@ if __name__ == '__main__':
     assert p4.length == 16
     assert len(p4.password) == 16
     print("> p4.password =", p4.password)
+
+    p5 = Password(strength="high", length=24)
+    print("\n>>> p5 = Password(strength='high', length=24)")
+    print(">> {strength=high, length=24}")
+    assert p5.strength == "high"
+    assert p5.length == 24
+    assert len(p5.password) == 24
+    print("> p5.password =", p5.password)
+
+    p6 = Password("low", 18)
+    print("\n>>> p6 = Password(strength='low', length=18)")
+    print(">> {strength=low, length=18}")
+    assert p6.strength == "low"
+    assert p6.length == 18
+    assert len(p6.password) == 18
+    print("> p6.password =", p6.password)
